@@ -3,14 +3,81 @@
     "uuid": "1b010329-d203-53dc-a668-977177d6d157",
     "metadata": {
       "title": "Grundschutz++ für Red Hat Enterprise Linux Host",
-      "last-modified": "2026-12-23T14:32:27.000+00:00",
+      "last-modified": "2026-12-23T14:32:27Z",
       "version": "0.2.0",
-      "oscal-version": "1.2.1",
+      "oscal-version": "1.2.3",
+      "document-ids": [
+        {
+          "scheme": "https://www.ietf.org/rfc/rfc9562",
+          "identifier": "027cf1d6-752a-4095-83d5-68760f2a340f"
+        }
+      ],
+      "props": [
+        {
+          "name": "scope_target_audience",
+          "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces",
+          "value": "Betreibende Organisationen und Informationssicherheitsbeauftragte, die Red Hat Enterprise Linux einsetzen."
+        },
+        {
+          "name": "scope_product",
+          "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces",
+          "value": "Red Hat Enterprise Linux"
+        },
+        {
+          "name": "scope_implements_norm",
+          "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces",
+          "value": "Grundschutz++"
+        },
+        {
+          "name": "chapters-structure",
+          "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces",
+          "value": "AS-IS"
+        },
+        {
+          "name": "language",
+          "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces",
+          "value": "de"
+        },
+        {
+          "name": "review-status",
+          "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces",
+          "value": "draft"
+        },
+        {
+          "name": "keywords",
+          "ns": "https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/tree/main/documentation/namespaces",
+          "value": "RHEL, Host, Grundschutz++, Red Hat"
+        }
+      ],
       "links": [
         {
           "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/c770407b9fe32bc3115ee390ab764b8a1a73a85a/control_layer/Grundschutz++/Grundschutz++-resolved_catalog.json",
           "rel": "reference",
           "text": "BSI Control Layer — resolved Anwenderkatalog Grundschutz++ (Stand 2026-12-04, commit c770407b9fe3; local catalog SHA-256 916daf7063c4d63a110bc9b17e7579794cc054818f7d0cfd59f6be051597f7c7)"
+        }
+      ],
+      "roles": [
+        {
+          "id": "creator",
+          "title": "Creator"
+        }
+      ],
+      "parties": [
+        {
+          "uuid": "d8d6c004-9639-4fb0-8431-166a806ab622",
+          "type": "person",
+          "name": "Steffen Lützenkirchen",
+          "email-addresses": [
+            "sluetzen@redhat.com"
+          ]
+        }
+      ],
+      "responsible-parties": [
+        {
+          "role-id": "creator",
+          "party-uuids": [
+            "d8d6c004-9639-4fb0-8431-166a806ab622"
+          ]
         }
       ],
       "remarks": "Dieses Profil wählt Anforderungen aus dem Anwenderkatalog Grundschutz++ aus, die für den sicheren Betrieb und die sichere Konfiguration von Red Hat Enterprise Linux als Server-Host relevant sind. Bezugsobjekt sind Server-Hosts (typischerweise multi-admin, oft headless); keine Kiosk-Systeme und keine klassischen Workstations als Primärziel. Eine optionale GNOME-basierte GUI auf dem Server (beispielsweise für Verwaltungszwecke) liegt im Rahmen dieses Profils, ersetzt aber nicht den Server-Fokus.\n\nErfasst werden insbesondere Härtung und Konfiguration des Betriebssystems, Identitäten und Berechtigungen (einschließlich kontrollierter Mehrfachanmeldungen für Administratorzugänge, KONF.5.2), Einschränkung von Wechselmedien auf Host-Ebene (KONF.3.8), Protokollierung und hostbasierte Erkennung, Einschränkung von Systemaufrufen am Host (KONF.7.13, beispielsweise über systemd SystemCallFilter; nicht als Anforderung an Container-Laufzeiten oder Orchestrierung) sowie ausgewählte Verfügbarkeits- und Betriebsaspekte am Host.\n\nDerzeit außerhalb des Profilumfangs liegen die Festlegung und Parametrisierung der systemweiten crypto-policy (einschließlich zugehöriger set-parameters / modify.set-parameters für crypto-policy). Die Auswahl kryptographiebezogener Anforderungen bleibt bestehen; die konkrete Parameterbindung ist nachzuziehen.\n\nNicht betrachtet werden Anforderungen, die ausschließlich physische Gebäude und Räume, reine Organisationsprozesse ohne technischen Hostbezug, andere Produkte (beispielsweise Container-Orchestrierung, Cloud-Dienste oder Netzdienste außerhalb des Hosts) oder fachliche Anwendungen auf dem Host betreffen, soweit sie nicht über die Hostkonfiguration abgebildet werden.\n\nWe would like to point out that the implementation of the measures described in this document and the use of the technologies mentioned do not guarantee compliance with the BSI guidelines. Rather, the document is intended as a starting point to define the necessary measures depending on the respective organizational and technological requirements, and the respective protection needs.\n\nAny liability for the completeness, accuracy, timeliness or reliability of the content provided is excluded."
