@@ -14,19 +14,32 @@ Prerequisite: [profile template](https://github.com/IBM/compliance-trestle-templ
 
 Scripts under `scripts/automation/` run from GitHub Actions on push. Shared helpers are reused; branch decides the entrypoint.
 
+Control selection source of truth: `profiles/<name>/selected-controls.json` (stable catalog `alt-identifier` UUIDs). OSCAL `with-ids` still uses human `id`s — resolve with:
+
+```bash
+python3 scripts/resolve_profile_alts.py export --profile gs-plusplus-rhel-host  # once / after curated with-ids
+python3 scripts/resolve_profile_alts.py apply  --profile gs-plusplus-rhel-host  # after catalog pin change
+python3 scripts/resolve_profile_alts.py check  --all                             # CI / local
+```
+
+Develop CI auto-`apply`s when `catalogs/**/catalog.json` or `selected-controls.json` change, then regenerates markdown and runs `check_profile_alts.sh`.
+
 ```mermaid
 flowchart TB
   subgraph develop["push → develop · dev-push.yml"]
     direction TB
     d_inst["install_trestle.sh"]
     d_upd["check_and_update_all.sh"]
+    d_alts["resolve_profile_alts apply"]
     d_regen["regenerate_profiles.sh"]
     d_asm["assemble_profiles.sh"]
+    d_chk["check_profile_alts.sh"]
     d_push["push.sh"]
     d_inst --> d_upd
-    d_upd -->|"profiles/**/*.json changed"| d_regen
-    d_upd -->|"md_profiles/**/*.md changed"| d_asm
-    d_upd --> d_push
+    d_upd -->|"catalog or selected-controls"| d_alts --> d_regen
+    d_upd -->|"profiles/**/profile.json"| d_regen
+    d_upd -->|"md_profiles/**/*.md"| d_asm
+    d_upd --> d_chk --> d_push
   end
 
   subgraph main["push → main · main-push.yml"]
@@ -55,6 +68,7 @@ flowchart TB
 | --- | --- | --- |
 | `install_trestle.sh` | yes | yes |
 | `check_and_update_all.sh` | entry | — |
+| `resolve_profile_alts.py` / `check_profile_alts.sh` | apply on catalog/selection change; check always | — |
 | `release.sh` | — | entry |
 | `regenerate_profiles.sh` | if JSON changed | if `md_profiles` empty |
 | `assemble_profiles.sh` | if Markdown changed | always when content present |
