@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.7.11 - \[Schlüsselmanagement\] Integrität
+# _3ec4d43b-001d-4911-9adf-707657321030 - \[Schlüsselmanagement\] Integrität
 
 ## Control Statement
 

@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  ber.4.2-prm1:
+  _9a137cd5-6b9d-45da-be32-58621385ae74:
+    alt-identifier: 9a137cd5-6b9d-45da-be32-58621385ae74
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.4.2 - \[Berechtigungsmanagement\] Autorisierung von Berechtigungen
+# _1a2d43f4-d5ca-4967-80e0-6b8bb7c20389 - \[Berechtigungsmanagement\] Autorisierung von Berechtigungen
 
 ## Control Statement
 
-Berechtigung SOLLTE die Zuweisung von Berechtigungen durch {{ insert: param, ber.4.2-prm1 }} autorisieren.
+Berechtigung SOLLTE die Zuweisung von Berechtigungen durch {{ insert: param, _9a137cd5-6b9d-45da-be32-58621385ae74 }} autorisieren.
 
 ## Control guidance
 

@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.4.3 - \[Vertrauenswürdige Basisdienste\] Authentifizierung von Fernwartungsfunktionen
+# _6fa4659a-8472-4d26-9f3b-a3edfa412a8c - \[Vertrauenswürdige Basisdienste\] Authentifizierung von Fernwartungsfunktionen
 
 ## Control Statement
 

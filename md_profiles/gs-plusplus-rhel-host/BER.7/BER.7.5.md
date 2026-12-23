@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  ber.7.5-prm1:
+  _63becbb2-b938-4b14-854b-9e70c382db10:
+    alt-identifier: 63becbb2-b938-4b14-854b-9e70c382db10
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.7.5 - \[Schlüsselmanagement\] Kriterien für die Qualität von Zufallszahlen
+# _426ad852-4455-43a4-b4ff-795ee2caa47b - \[Schlüsselmanagement\] Kriterien für die Qualität von Zufallszahlen
 
 ## Control Statement
 
-Berechtigung SOLLTE {{ insert: param, ber.7.5-prm1 }} für die Qualität von Zufallszahlen bei der Schlüsselerzeugung verankern.
+Berechtigung SOLLTE {{ insert: param, _63becbb2-b938-4b14-854b-9e70c382db10 }} für die Qualität von Zufallszahlen bei der Schlüsselerzeugung verankern.
 
 ## Control guidance
 

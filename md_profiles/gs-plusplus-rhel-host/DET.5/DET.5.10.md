@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.5.10 - \[Management von Schwachstellen\] Zeitnahes Patchmanagement
+# _b2c08460-0038-4f49-b459-dba756e55ae9 - \[Management von Schwachstellen\] Zeitnahes Patchmanagement
 
 ## Control Statement
 

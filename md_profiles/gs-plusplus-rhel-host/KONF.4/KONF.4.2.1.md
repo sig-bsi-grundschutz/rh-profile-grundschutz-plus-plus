@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  konf.4.2.1-prm1:
+  _976b5d1b-6f09-4e56-83d7-cf18157d716d:
+    alt-identifier: 976b5d1b-6f09-4e56-83d7-cf18157d716d
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.4.2.1 - \[Vertrauenswürdige Basisdienste\] DNS-Verschlüsselung
+# _ccb6bfb1-1b49-4d03-9705-2d05bca018b5 - \[Vertrauenswürdige Basisdienste\] DNS-Verschlüsselung
 
 ## Control Statement
 
-Konfiguration für IT-Systeme SOLLTE DNS-Verbindungen durch {{ insert: param, konf.4.2.1-prm1 }} verschlüsseln.
+Konfiguration für IT-Systeme SOLLTE DNS-Verbindungen durch {{ insert: param, _976b5d1b-6f09-4e56-83d7-cf18157d716d }} verschlüsseln.
 
 ## Control guidance
 

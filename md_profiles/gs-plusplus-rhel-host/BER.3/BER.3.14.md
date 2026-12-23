@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  ber.3.14-prm1:
+  _0c414e50-07fe-49bb-b46e-3aa443bb76c6:
+    alt-identifier: 0c414e50-07fe-49bb-b46e-3aa443bb76c6
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.3.14 - \[Zugangskonten\] Kein Recycling von Zugängen
+# _8c097985-0fae-43eb-9f2e-2d36b5091dfb - \[Zugangskonten\] Kein Recycling von Zugängen
 
 ## Control Statement
 
-Berechtigung SOLLTE die Wiederverwendung von Zugangskonten für {{ insert: param, ber.3.14-prm1 }} blockieren.
+Berechtigung SOLLTE die Wiederverwendung von Zugangskonten für {{ insert: param, _0c414e50-07fe-49bb-b46e-3aa443bb76c6 }} blockieren.
 
 ## Control guidance
 

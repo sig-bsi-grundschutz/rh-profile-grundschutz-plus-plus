@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.4.5 - \[Vertrauenswürdige Basisdienste\] Zeitquellen
+# _92eee157-2b9b-4a80-8f17-4b124590d72f - \[Vertrauenswürdige Basisdienste\] Zeitquellen
 
 ## Control Statement
 

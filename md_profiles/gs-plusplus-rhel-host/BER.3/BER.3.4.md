@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.3.4 - \[Zugangskonten\] Protokollierung von Änderungen
+# _744a1a50-616b-4092-91f6-b2b4b1b0aa01 - \[Zugangskonten\] Protokollierung von Änderungen
 
 ## Control Statement
 

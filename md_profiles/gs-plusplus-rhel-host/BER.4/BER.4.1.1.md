@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.4.1.1 - \[Berechtigungsmanagement\] Rollenbasierte Berechtigung
+# _a9aa521b-e610-40ae-80d0-f1dd3b4ec47f - \[Berechtigungsmanagement\] Rollenbasierte Berechtigung
 
 ## Control Statement
 

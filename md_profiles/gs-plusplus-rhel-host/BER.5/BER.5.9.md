@@ -4,11 +4,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.5.9 - \[Umgang mit Authentisierungsmitteln\] Mehr-Faktor-Authentisierung für weitreichende Berechtigungen
+# _55b70084-f446-42af-908b-0f514a72f380 - \[Umgang mit Authentisierungsmitteln\] Mehr-Faktor-Authentisierung für weitreichende Berechtigungen
 
 ## Control Statement
 
-Berechtigung SOLLTE Mehr-Faktor-Authentisierung für weitreichende Berechtigungen aktivieren.
+Berechtigung SOLLTE Mehr-Faktor-Authentisierung für weitreichende Berechtigungen verankern.
 
 ## Control guidance
 

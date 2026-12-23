@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.4.1 - \[Überwachung von Aktivitäten\] Überwachung der Protokollierung
+# _33c4b36a-263c-4380-9cc4-ab89c3995c22 - \[Überwachung von Aktivitäten\] Überwachung der Protokollierung
 
 ## Control Statement
 

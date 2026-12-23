@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  konf.2.5.1-prm1:
+  _3b27a31f-6b3f-4461-a448-4d6f8d2ad7a1:
+    alt-identifier: 3b27a31f-6b3f-4461-a448-4d6f8d2ad7a1
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.2.5.1 - \[Konfiguration von Systemen\] Automatische Konfigurationsverwaltung
+# _fceb6b0b-2cf9-4644-9f48-c6b307b2d0ad - \[Konfiguration von Systemen\] Automatische Konfigurationsverwaltung
 
 ## Control Statement
 
-Konfiguration für IT-Systeme KANN die Überprüfung der Konfiguration durch {{ insert: param, konf.2.5.1-prm1 }} aktivieren.
+Konfiguration für IT-Systeme KANN die Überprüfung der Konfiguration durch {{ insert: param, _3b27a31f-6b3f-4461-a448-4d6f8d2ad7a1 }} aktivieren.
 
 ## Control guidance
 

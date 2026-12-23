@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  det.4.2-prm1:
+  _fa74e343-96a7-4c86-b5d6-80e44e3a6c18:
+    alt-identifier: fa74e343-96a7-4c86-b5d6-80e44e3a6c18
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.4.2 - \[Überwachung von Aktivitäten\] Automatische Angriffserkennung
+# _d1691e68-55a6-4b71-8d55-08a10eaeb4a5 - \[Überwachung von Aktivitäten\] Automatische Angriffserkennung
 
 ## Control Statement
 
-Detektion für IT-Systeme SOLLTE diese auf Anzeichen für Angriffe durch {{ insert: param, det.4.2-prm1 }} überwachen.
+Detektion für IT-Systeme SOLLTE diese auf Anzeichen für Angriffe durch {{ insert: param, _fa74e343-96a7-4c86-b5d6-80e44e3a6c18 }} überwachen.
 
 ## Control guidance
 

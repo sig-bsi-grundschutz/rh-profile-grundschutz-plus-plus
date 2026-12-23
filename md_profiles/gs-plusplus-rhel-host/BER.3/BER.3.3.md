@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.3.3 - \[Zugangskonten\] Einschränkung des Managements
+# _6b065020-06dc-4be4-86f7-12371499a6c0 - \[Zugangskonten\] Einschränkung des Managements
 
 ## Control Statement
 

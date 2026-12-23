@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.8.1 - \[Sicherheitsupdates\] Automatische Überprüfung
+# _b26ab0d5-9daf-41e8-9b93-b8cfc58a2c4c - \[Sicherheitsupdates\] Automatische Überprüfung
 
 ## Control Statement
 
