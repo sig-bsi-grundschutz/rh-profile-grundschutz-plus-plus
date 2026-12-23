@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.3.2.1 - \[Protokollierung\] Authentifizierungen
+# _c25354d3-ed8f-4bac-ad0c-f0641d1b7f84 - \[Protokollierung\] Authentifizierungen
 
 ## Control Statement
 

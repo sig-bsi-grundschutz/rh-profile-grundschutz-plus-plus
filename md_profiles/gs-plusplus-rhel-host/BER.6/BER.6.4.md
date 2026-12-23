@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.6.4 - \[Passwortgebrauch\] Kriterien für die Qualität von Passwörtern
+# _af5ba77a-8d77-4a4f-8842-23ba9dedb829 - \[Passwortgebrauch\] Kriterien für die Qualität von Passwörtern
 
 ## Control Statement
 

@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.11.8 - \[Vertrauensbeziehungen\] Verschlüsselung schützenswerter Daten (at-rest)
+# _d3e4416f-e997-4aec-a45b-eade4316d896 - \[Vertrauensbeziehungen\] Verschlüsselung schützenswerter Daten (at-rest)
 
 ## Control Statement
 

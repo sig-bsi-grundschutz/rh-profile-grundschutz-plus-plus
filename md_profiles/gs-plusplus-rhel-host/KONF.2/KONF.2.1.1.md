@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.2.1.1 - \[Konfiguration von Systemen\] Versionierung der Systemkonfiguration
+# _3b25d629-b441-4365-96fb-d06e2e35b89d - \[Konfiguration von Systemen\] Versionierung der Systemkonfiguration
 
 ## Control Statement
 

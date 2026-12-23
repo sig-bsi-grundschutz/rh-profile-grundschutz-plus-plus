@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.3.2 - \[Physischer Schutz\] Speicherverschlüsselung
+# _e760f62d-1c68-4665-b07b-5b2846550d59 - \[Physischer Schutz\] Speicherverschlüsselung
 
 ## Control Statement
 

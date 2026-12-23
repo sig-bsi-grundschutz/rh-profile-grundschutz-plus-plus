@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  det.5.11-prm1:
+  _c84c4051-ba7b-43ce-a7f3-bc310541b50b:
+    alt-identifier: c84c4051-ba7b-43ce-a7f3-bc310541b50b
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.5.11 - \[Management von Schwachstellen\] Automatisierte Überwachung von Systemupdates
+# _d652bc78-8f87-42ef-a52a-7bdd9a43212f - \[Management von Schwachstellen\] Automatisierte Überwachung von Systemupdates
 
 ## Control Statement
 
-Detektion für IT-Systeme SOLLTE den Patchstatus durch {{ insert: param, det.5.11-prm1 }} überwachen.
+Detektion für IT-Systeme SOLLTE den Patchstatus durch {{ insert: param, _c84c4051-ba7b-43ce-a7f3-bc310541b50b }} überwachen.
 
 ## Control guidance
 

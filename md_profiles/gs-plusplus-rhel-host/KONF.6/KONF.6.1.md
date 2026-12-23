@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.6.1 - \[Rollen und Berechtigungen\] Minimal erforderliche Berechtigungen für Anwendungen
+# _cc6a9a9d-cb65-4e22-aad5-d93f73e522b8 - \[Rollen und Berechtigungen\] Minimal erforderliche Berechtigungen für Anwendungen
 
 ## Control Statement
 

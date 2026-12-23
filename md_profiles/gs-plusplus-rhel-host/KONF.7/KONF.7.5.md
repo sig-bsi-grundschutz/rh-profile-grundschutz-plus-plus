@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.7.5 - \[Schutz vor Schadcode\] Alarmierung
+# _a0afaca3-947c-4b5b-8bc0-c29f623075e0 - \[Schutz vor Schadcode\] Alarmierung
 
 ## Control Statement
 

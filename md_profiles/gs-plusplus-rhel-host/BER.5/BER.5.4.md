@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  ber.5.4-prm1:
+  _81c0a855-3ba0-4055-9649-022cf09ccc07:
+    alt-identifier: 81c0a855-3ba0-4055-9649-022cf09ccc07
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.5.4 - \[Umgang mit Authentisierungsmitteln\] Nur etablierte Kryptographie
+# _88946245-3ccb-4e9f-88f3-0b8c60e417e5 - \[Umgang mit Authentisierungsmitteln\] Nur etablierte Kryptographie
 
 ## Control Statement
 
-Berechtigung SOLLTE bei kryptografischen Authentifizierungsmitteln die ausschließliche Verwendung etablierter kryptografischer Algorithmen nach {{ insert: param, ber.5.4-prm1 }} verankern.
+Berechtigung SOLLTE bei kryptografischen Authentifizierungsmitteln die ausschließliche Verwendung etablierter kryptografischer Algorithmen nach {{ insert: param, _81c0a855-3ba0-4055-9649-022cf09ccc07 }} verankern.
 
 ## Control guidance
 

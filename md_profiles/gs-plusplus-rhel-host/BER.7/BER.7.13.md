@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.7.13 - \[Schlüsselmanagement\] Gültigkeit
+# _792bc79a-4114-461d-bc6e-3e16ee8069c4 - \[Schlüsselmanagement\] Gültigkeit
 
 ## Control Statement
 
