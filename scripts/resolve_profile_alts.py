@@ -103,12 +103,6 @@ def _control_entry(row: dict, alt: str) -> dict:
     }
 
 
-def _sort_selected(controls: list[dict]) -> None:
-    """Prefer human label order; fall back to OSCAL id."""
-    controls.sort(
-        key=lambda c: sort_control_id(c.get("label") or c.get("id") or "")
-    )
-
 def profile_paths(name: str) -> tuple[Path, Path, Path]:
     profile_dir = REPO_ROOT / "profiles" / name
     return (
@@ -169,7 +163,7 @@ def cmd_export(name: str) -> int:
         for e in errors:
             print(f"  {e}", file=sys.stderr)
         return 1
-    _sort_selected(controls)
+    # Keep profile with-ids order (stable; do not re-sort).
     payload = {
         "description": (
             "Source of truth for profile control selection. "
@@ -210,7 +204,7 @@ def resolve_selected(selected_path: Path) -> tuple[list[dict], list[str]]:
             errors.append(f"alt-identifier not in catalog: {alt}")
             continue
         resolved.append(_control_entry(row, alt))
-    _sort_selected(resolved)
+    # Keep selected-controls.json entry order (stable; do not re-sort).
     return resolved, errors
 
 
@@ -224,21 +218,34 @@ def cmd_apply(name: str) -> int:
         for e in errors:
             print(f"  {e}", file=sys.stderr)
         return 1
-    ids = [c["id"] for c in resolved]
-    set_with_ids(profile_path, ids)
-    # refresh advisory fields in selected-controls
+    new_ids = [c["id"] for c in resolved]
+    current = get_with_ids(profile_path)
+    if set(current) != set(new_ids):
+        # Selection changed: write in selected-controls file order.
+        set_with_ids(profile_path, new_ids)
+        ids_note = f"rewrote {len(new_ids)} with-ids (set changed)"
+    elif current != new_ids:
+        # Same set, different order: keep existing with-ids order (stable).
+        ids_note = f"kept {len(current)} with-ids order (set unchanged)"
+    else:
+        ids_note = f"with-ids unchanged ({len(current)})"
+    # Refresh advisory fields in place; keep selected-controls entry order.
     selected = load_json(selected_path)
     selected["description"] = (
         "Source of truth for profile control selection. "
         "alt-identifier is stable across catalog renames; id/label/title "
         "are advisory and refreshed by apply against the pinned catalog."
     )
-    selected["controls"] = resolved
+    by_alt = {c["alt-identifier"]: c for c in resolved}
+    for entry in selected.get("controls") or []:
+        got = by_alt.get(entry.get("alt-identifier"))
+        if not got:
+            continue
+        entry["id"] = got["id"]
+        entry["label"] = got["label"]
+        entry["title"] = got["title"]
     write_json(selected_path, selected)
-    print(
-        f"applied {len(ids)} with-ids -> "
-        f"{profile_path.relative_to(REPO_ROOT)}"
-    )
+    print(f"applied -> {profile_path.relative_to(REPO_ROOT)}: {ids_note}")
     return 0
 
 
