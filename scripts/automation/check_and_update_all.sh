@@ -5,16 +5,15 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "$SCRIPT_DIR/../.." && pwd)"
 cd "$ROOT"
 
+# Selection lives in profiles/*/selected-controls.json (+ resolved profile.json).
+# Markdown under md_profiles/ is generated from the profile only. Never assemble
+# markdown back into profile.json — that round-trip fights curated with-ids.
+
 CHANGES=$(git diff-tree --no-commit-id --name-only -r HEAD)
 
-md_changed=false
 json_changed=false
 catalog_changed=false
 alts_changed=false
-
-# bash regex does not support lazy match, so need to use two patterns to match before and after the control id
-md1=$"^md_profiles/"
-md2=$"\.md$"
 
 json1=$"^profiles/"
 json2=$"profile\.json$"
@@ -25,11 +24,7 @@ alts2=$"selected-controls\.json$"
 cat1=$"^catalogs/"
 cat2=$"catalog\.json$"
 
-for val in ${CHANGES} ; do
-  if [[ $val =~ $md1 && $val =~ $md2 ]]; then
-    md_changed=true
-  fi
-
+for val in ${CHANGES}; do
   if [[ $val =~ $json1 && $val =~ $json2 ]]; then
     json_changed=true
   fi
@@ -43,7 +38,7 @@ for val in ${CHANGES} ; do
   fi
 done
 
-echo "md_changed=$md_changed json_changed=$json_changed catalog_changed=$catalog_changed alts_changed=$alts_changed"
+echo "json_changed=$json_changed catalog_changed=$catalog_changed alts_changed=$alts_changed"
 
 # After catalog pin or selection change: refresh with-ids from stable alts.
 if [[ $catalog_changed = true || $alts_changed = true ]]; then
@@ -57,13 +52,8 @@ if [[ $catalog_changed = true || $alts_changed = true ]]; then
 fi
 
 if [[ $json_changed = true ]]; then
-  echo "Json file(s) were changed, regenerating markdowns..."
+  echo "Profile JSON changed; regenerating markdowns..."
   ./scripts/automation/regenerate_profiles.sh
-fi
-
-if [[ $md_changed = true ]]; then
-  echo "Md file(s) were changed, assembling profile..."
-  ./scripts/automation/assemble_profiles.sh
 fi
 
 echo "Checking profile with-ids against alt-identifier selection..."
