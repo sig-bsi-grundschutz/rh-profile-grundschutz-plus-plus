@@ -22,7 +22,7 @@ python3 scripts/resolve_profile_alts.py apply  --profile gs-plusplus-rhel-host  
 python3 scripts/resolve_profile_alts.py check  --all                             # CI / local
 ```
 
-SdT-shaped export (does not change trestle `profile.json`): stable identity in `profiles/<name>/sdt-export.json`, output under `exports/sdt/` (gitignored):
+SdT-shaped export (does not change trestle `imports` / selection): identity, creator, and BSI props live in `profiles/<name>/profile.json` metadata. Export-only knobs (`catalog_resource_uuid`, `export_filename`) stay in `profiles/<name>/sdt-export.json`. Output under `exports/sdt/` (gitignored):
 
 ```bash
 python3 scripts/export_sdt_profile.py --profile gs-plusplus-rhel-host --check
@@ -86,6 +86,17 @@ flowchart TB
 | `push.sh` | Autoupdate commit | Autoupdate + optional tag move |
 | `publish_sdt_release.sh` | — | when version bumps (create/upload GH Release + SdT JSON) |
 | `check_profile.sh` / `update_downstream.sh` | — | after release |
+
+-----
+
+##### Schema lint
+
+[`.github/workflows/oscal-schema-lint.yml`](.github/workflows/oscal-schema-lint.yml) runs on PRs/pushes that touch profiles, the pinned catalog, or the SdT export script (and on manual dispatch). It builds the SdT-shaped export (`export_sdt_profile.py --check`), then validates each `exports/sdt/*-profile.json` with:
+
+1. **NIST OSCAL** via [`oscal-cli`](https://github.com/metaschema-framework/oscal-cli) (same approach as [BSI-Bund/Stand-der-Technik-Bibliothek#120](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/pull/120) and the catalog tip repo)
+2. **BSI overlay** via [`check-jsonschema`](https://github.com/python-jsonschema/check-jsonschema) against [`bsi_oscal_overlay_schema.json`](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/blob/main/documentation/schemas/bsi_oscal_overlay_schema.json) from upstream `main`
+
+Trestle `profiles/*/profile.json` stays the authoring source (`trestle://` import). Schema lint builds and checks the BSI submission shape under `exports/sdt/` (gitignored).
 
 -----
 

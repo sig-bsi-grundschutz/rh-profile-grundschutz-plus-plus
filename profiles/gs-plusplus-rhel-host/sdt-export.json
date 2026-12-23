@@ -1,44 +1,7 @@
 {
-  "description": "Stable identity and BSI metadata for SdT-shaped profile export. Trestle profile.json stays the authoring source (including metadata.remarks); export_sdt_profile.py reads this + profile + catalog.",
+  "description": "Export-only knobs that cannot live in trestle profile.json (trestle keeps imports.href as trestle://…). Identity, creator, and BSI props live in profile.json metadata; export_sdt_profile.py reads those and rewrites import + back-matter here.",
   "export_filename": "gs-plusplus-rhel-host-profile.json",
-  "document_id": "027cf1d6-752a-4095-83d5-68760f2a340f",
   "catalog_resource_uuid": "aaa8fc01-90b1-4d8a-8f68-2b0ccd8d8c61",
-  "party": {
-    "uuid": "d8d6c004-9639-4fb0-8431-166a806ab622",
-    "type": "person",
-    "name": "Steffen Lützenkirchen",
-    "email-addresses": ["sluetzen@redhat.com"]
-  },
-  "props": [
-    {
-      "name": "scope_target_audience",
-      "value": "Betreibende Organisationen und Informationssicherheitsbeauftragte, die Red Hat Enterprise Linux einsetzen."
-    },
-    {
-      "name": "scope_product",
-      "value": "Red Hat Enterprise Linux"
-    },
-    {
-      "name": "scope_implements_norm",
-      "value": "Grundschutz++"
-    },
-    {
-      "name": "chapters-structure",
-      "value": "AS-IS"
-    },
-    {
-      "name": "language",
-      "value": "de"
-    },
-    {
-      "name": "review-status",
-      "value": "draft"
-    },
-    {
-      "name": "keywords",
-      "value": "RHEL, Host, Grundschutz++, Red Hat"
-    }
-  ],
   "notes": {
     "path": "SdT library layout expects control_layer/<Produkt>/sources/profiles/<Name>-profile.json; this export only produces the JSON shape."
   }

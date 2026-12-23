@@ -5,15 +5,18 @@ Authoring stays trestle (profiles/<name>/profile.json + selected-controls.json).
 This script does **not** rewrite the authoring file. It writes a submission-
 oriented OSCAL profile under exports/sdt/ that follows
 Stand-der-Technik-Bibliothek documentation/datamodel/Anleitung-OSCAL-Profile.md
-and OSCAL-Felder-BSI.md (identity, creator, BSI props, #uuid import +
-back-matter, oscal-version 1.2.3, last-modified …SSZ).
+and OSCAL-Felder-BSI.md (#uuid import + back-matter, oscal-version 1.2.3,
+fresh last-modified …SSZ).
+
+Identity, creator, and BSI props come from profile.json metadata.
+Export-only knobs (catalog_resource_uuid, export_filename) live in
+profiles/<name>/sdt-export.json — those cannot sit in authoring while
+imports.href stays trestle://….
 
 Usage:
   python3 scripts/export_sdt_profile.py --profile gs-plusplus-rhel-host
   python3 scripts/export_sdt_profile.py --profile gs-plusplus-rhel-host --check
   python3 scripts/export_sdt_profile.py --profile gs-plusplus-rhel-host -o /tmp/out.json
-
-Stable document-id / party / props: profiles/<name>/sdt-export.json
 """
 
 from __future__ import annotations
@@ -73,7 +76,6 @@ def resolve_catalog_path(cfg: dict, profile_dir: Path) -> Path:
     rel = cfg.get("catalog_path")
     if rel:
         return (REPO_ROOT / rel).resolve()
-    # optional override next to profile
     selected = profile_dir / "selected-controls.json"
     if selected.exists():
         data = load_json(selected)
@@ -109,12 +111,10 @@ def pick_catalog_rlink(
             href = link["href"]
             break
     if not href:
-        # raw path to local pin is better than nothing for offline review
         href = str(catalog_path.relative_to(REPO_ROOT))
     else:
         href = github_blob_to_raw(href)
 
-    # hashes optional per Anleitung-OSCAL-Profile; omit to avoid MD5 of wrong file
     return {
         "href": href,
         "media-type": "application/oscal.catalog+json",
@@ -129,6 +129,40 @@ def catalog_document_id(catalog: dict) -> str | None:
     return None
 
 
+def profile_document_id(src_meta: dict) -> str | None:
+    for did in src_meta.get("document-ids") or []:
+        if did.get("identifier"):
+            return did["identifier"]
+    return None
+
+
+def creator_party(src_meta: dict) -> dict[str, Any] | None:
+    """Prefer party linked as creator; else first organization/person party."""
+    parties = {p.get("uuid"): p for p in (src_meta.get("parties") or []) if p.get("uuid")}
+    for rp in src_meta.get("responsible-parties") or []:
+        if rp.get("role-id") != "creator":
+            continue
+        for pid in rp.get("party-uuids") or []:
+            if pid in parties:
+                return dict(parties[pid])
+    if parties:
+        return dict(next(iter(parties.values())))
+    return None
+
+
+def export_props(src_meta: dict) -> list[dict[str, str]]:
+    """Carry authoring props; ensure BSI ns when missing."""
+    out: list[dict[str, str]] = []
+    for p in src_meta.get("props") or []:
+        name = p.get("name")
+        value = p.get("value")
+        if not name or value is None:
+            continue
+        ns = p.get("ns") or BSI_NS
+        out.append({"name": name, "ns": ns, "value": str(value)})
+    return out
+
+
 def build_export(
     *,
     src_profile: dict,
@@ -141,21 +175,19 @@ def build_export(
     src_meta = src.get("metadata") or {}
     now = utc_now_whole_seconds()
 
-    party_cfg = cfg.get("party") or {}
-    party: dict[str, Any] = {
-        "uuid": party_cfg.get("uuid") or str(uuid.uuid4()),
-        "type": party_cfg.get("type") or "person",
-        "name": party_cfg.get("name") or "unknown",
-    }
-    emails = party_cfg.get("email-addresses") or []
-    if emails:
-        party["email-addresses"] = list(emails)
+    doc_id = profile_document_id(src_meta)
+    if not doc_id:
+        raise ValueError(
+            "profile.json metadata.document-ids missing — set stable document-id"
+        )
 
-    props = []
-    for p in cfg.get("props") or []:
-        if not p.get("name") or p.get("value") is None:
-            continue
-        props.append(bsi_prop(p["name"], p["value"]))
+    party = creator_party(src_meta)
+    if not party:
+        raise ValueError(
+            "profile.json metadata.parties / creator responsible-party missing"
+        )
+
+    props = export_props(src_meta)
 
     resource_uuid = cfg.get("catalog_resource_uuid") or str(uuid.uuid4())
     cat_doc_id = catalog_document_id(catalog)
@@ -175,13 +207,11 @@ def build_export(
     if cat_uuid:
         resource["props"] = [bsi_prop("catalog_uuid", cat_uuid)]
 
-    # carry non-catalog reference links into back-matter if present
     extra_resources: list[dict[str, Any]] = []
     for link in src_meta.get("links") or []:
         href = link.get("href")
         if not href or href == resource["rlinks"][0]["href"]:
             continue
-        # only keep URL-like extras; skip trestle-local
         if href.startswith("trestle://"):
             continue
         parsed = urlparse(href)
@@ -217,6 +247,11 @@ def build_export(
     if "combine" in merge:
         merge = {k: v for k, v in merge.items() if k != "combine"}
 
+    roles = src_meta.get("roles") or [{"id": "creator", "title": "Creator"}]
+    responsible = src_meta.get("responsible-parties") or [
+        {"role-id": "creator", "party-uuids": [party["uuid"]]}
+    ]
+
     metadata: dict[str, Any] = {
         "title": src_meta.get("title") or cfg.get("title") or "Untitled profile",
         "last-modified": now,
@@ -225,15 +260,13 @@ def build_export(
         "document-ids": [
             {
                 "scheme": DOC_SCHEME,
-                "identifier": cfg["document_id"],
+                "identifier": doc_id,
             }
         ],
         "props": props,
-        "roles": [{"id": "creator", "title": "Creator"}],
+        "roles": roles,
         "parties": [party],
-        "responsible-parties": [
-            {"role-id": "creator", "party-uuids": [party["uuid"]]}
-        ],
+        "responsible-parties": responsible,
     }
     if src_meta.get("remarks"):
         metadata["remarks"] = src_meta["remarks"]
@@ -361,14 +394,19 @@ def main() -> int:
         return 1
     if not cfg_path.exists():
         print(
-            f"missing {cfg_path} — create sdt-export.json with stable document_id",
+            f"missing {cfg_path} — create sdt-export.json with "
+            "catalog_resource_uuid (and optional export_filename)",
             file=sys.stderr,
         )
         return 1
 
     cfg = load_json(cfg_path)
-    if not cfg.get("document_id"):
-        print("sdt-export.json needs document_id (stable UUIDv4)", file=sys.stderr)
+    if not cfg.get("catalog_resource_uuid"):
+        print(
+            "sdt-export.json needs catalog_resource_uuid "
+            "(stable back-matter resource UUID for #uuid import)",
+            file=sys.stderr,
+        )
         return 1
 
     catalog_path = resolve_catalog_path(cfg, profile_json.parent)
@@ -380,13 +418,17 @@ def main() -> int:
     catalog_raw = load_json(catalog_path)
     catalog = catalog_raw.get("catalog", catalog_raw)
 
-    exported = build_export(
-        src_profile=src,
-        cfg=cfg,
-        catalog=catalog,
-        catalog_path=catalog_path,
-        revision_uuid=args.revision_uuid,
-    )
+    try:
+        exported = build_export(
+            src_profile=src,
+            cfg=cfg,
+            catalog=catalog,
+            catalog_path=catalog_path,
+            revision_uuid=args.revision_uuid,
+        )
+    except ValueError as exc:
+        print(str(exc), file=sys.stderr)
+        return 1
 
     out = args.output
     if out is None:
@@ -397,7 +439,8 @@ def main() -> int:
     write_json(out, exported)
     print(f"wrote {out.relative_to(REPO_ROOT)}")
 
-    party = (cfg.get("party") or {})
+    src_meta = (src.get("profile") or src).get("metadata") or {}
+    party = creator_party(src_meta) or {}
     if not (party.get("email-addresses") or []):
         print(
             "note: party.email-addresses empty — required before BSI submission",
