@@ -30,6 +30,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
+from urllib.request import urlopen
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 BSI_NS = (
@@ -286,6 +287,36 @@ def build_export(
     return {"profile": out_profile}
 
 
+def _collect_control_ids(catalog: dict) -> set[str]:
+    ids: set[str] = set()
+
+    def walk(nodes: list | None) -> None:
+        for n in nodes or []:
+            cid = n.get("id")
+            if cid:
+                ids.add(cid)
+            walk(n.get("controls"))
+            walk(n.get("groups"))
+
+    walk(catalog.get("groups"))
+    walk(catalog.get("controls"))
+    return ids
+
+
+def _load_catalog_from_href(href: str) -> dict[str, Any]:
+    """Load catalog JSON from http(s) URL, file:// URI, or repo-relative path."""
+    if href.startswith("file://"):
+        path = Path(urlparse(href).path)
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    elif href.startswith("http://") or href.startswith("https://"):
+        with urlopen(href, timeout=120) as resp:  # noqa: S310 — intentional pin fetch
+            raw = json.loads(resp.read().decode("utf-8"))
+    else:
+        path = (REPO_ROOT / href).resolve()
+        raw = json.loads(path.read_text(encoding="utf-8"))
+    return raw.get("catalog", raw)
+
+
 def check_export(doc: dict[str, Any]) -> list[str]:
     """Lightweight shape checks (not full NIST/overlay validation)."""
     errs: list[str] = []
@@ -347,6 +378,7 @@ def check_export(doc: dict[str, Any]) -> list[str]:
     if not resources:
         errs.append("back-matter.resources empty")
 
+    selected: list[str] = []
     for i, imp in enumerate(prof.get("imports") or []):
         href = imp.get("href") or ""
         if not href.startswith("#"):
@@ -360,6 +392,40 @@ def check_export(doc: dict[str, Any]) -> list[str]:
                 errs.append(f"imports[{i}] uses matching (forbidden)")
             if not block.get("with-ids"):
                 errs.append(f"imports[{i}] include-controls without with-ids")
+            else:
+                selected.extend(block["with-ids"])
+
+    # with-ids must exist in the catalog the back-matter rlink actually points at
+    # (stale human-id pins vs local _uuid selection is a common footgun).
+    if selected and resources:
+        for imp in prof.get("imports") or []:
+            href = imp.get("href") or ""
+            if not href.startswith("#"):
+                continue
+            res = resources.get(href[1:])
+            if not res:
+                continue
+            rlinks = res.get("rlinks") or []
+            if not rlinks or not rlinks[0].get("href"):
+                errs.append(f"back-matter resource {href} has no rlink.href")
+                continue
+            cat_href = rlinks[0]["href"]
+            try:
+                catalog = _load_catalog_from_href(cat_href)
+                cat_ids = _collect_control_ids(catalog)
+            except Exception as exc:
+                errs.append(f"cannot load imported catalog {cat_href!r}: {exc}")
+                continue
+            missing = [cid for cid in selected if cid not in cat_ids]
+            if missing:
+                sample = ", ".join(missing[:5])
+                more = f" (+{len(missing) - 5} more)" if len(missing) > 5 else ""
+                errs.append(
+                    f"{len(missing)}/{len(selected)} with-ids missing from imported "
+                    f"catalog {cat_href!r}; sample: {sample}{more}. "
+                    "Update metadata.links catalog pin to a UUID-id catalog that "
+                    "matches local selection (or fix with-ids)."
+                )
 
     return errs
 
