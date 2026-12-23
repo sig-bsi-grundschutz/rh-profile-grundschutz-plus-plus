@@ -27,7 +27,6 @@ x-trestle-set-params:
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
   asst.2.3.1-prm1:
-    alt-identifier: 6bb52d8b-3e2d-4bdc-a917-d47db6bbfaab
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>

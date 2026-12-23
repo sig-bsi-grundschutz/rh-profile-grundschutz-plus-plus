@@ -14,7 +14,7 @@ Prerequisite: [profile template](https://github.com/IBM/compliance-trestle-templ
 
 Scripts under `scripts/automation/` run from GitHub Actions on push. Shared helpers are reused; branch decides the entrypoint.
 
-Control selection source of truth: `profiles/<name>/selected-controls.json` (stable catalog `alt-identifier` UUIDs). OSCAL `with-ids` still uses human `id`s — resolve with:
+Control selection source of truth: `profiles/<name>/selected-controls.json` (stable catalog `alt-identifier` UUIDs). OSCAL `with-ids` must match catalog `id` (human or `_<uuid>`) — resolve with:
 
 ```bash
 python3 scripts/resolve_profile_alts.py export --profile gs-plusplus-rhel-host  # once / after curated with-ids
@@ -79,7 +79,7 @@ flowchart TB
 
 ##### view profile markdown
 
-Navigate to the `md_profiles` folder, then descend to the control of interest.
+Navigate to `md_profiles/<profile>/`, then descend by human **label** (e.g. `KONF.5/KONF.5.1.md`). Those are the real Markdown files (GitHub shows content). `md_profiles/.by-id/<profile>/` mirrors the same controls under OSCAL `id` as symlinks for trestle generate/assemble. Do not point `profile-assemble` at the label tree.
 
 <details>
 <summary>visual</summary>
