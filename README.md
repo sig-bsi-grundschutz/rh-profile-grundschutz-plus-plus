@@ -96,7 +96,7 @@ flowchart TB
 1. **NIST OSCAL** via [`oscal-cli`](https://github.com/metaschema-framework/oscal-cli) (same approach as [BSI-Bund/Stand-der-Technik-Bibliothek#120](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/pull/120) and the catalog tip repo)
 2. **BSI overlay** via [`check-jsonschema`](https://github.com/python-jsonschema/check-jsonschema) against [`bsi_oscal_overlay_schema.json`](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/blob/main/documentation/schemas/bsi_oscal_overlay_schema.json) from upstream `main`
 
-Trestle authoring keeps `trestle://` imports; the export rewrites `#uuid` + back-matter for BSI submission.
+Trestle authoring keeps `trestle://` imports; the export rewrites `#uuid` + back-matter for BSI submission. For NIST lint of authoring JSON, CI rewrites `trestle://` to a local `file://` catalog URI in a temp copy so `oscal-cli` can resolve imports (it cannot follow `trestle://`).
 
 -----
 

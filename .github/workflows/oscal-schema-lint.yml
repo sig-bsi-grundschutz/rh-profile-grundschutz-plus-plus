@@ -6,6 +6,7 @@ on:
       - "profiles/**"
       - "catalogs/**/*.json"
       - "scripts/export_sdt_profile.py"
+      - "scripts/rewrite_trestle_hrefs_for_oscal_cli.py"
       - ".github/workflows/oscal-schema-lint.yml"
   push:
     branches:
@@ -15,6 +16,7 @@ on:
       - "profiles/**"
       - "catalogs/**/*.json"
       - "scripts/export_sdt_profile.py"
+      - "scripts/rewrite_trestle_hrefs_for_oscal_cli.py"
       - ".github/workflows/oscal-schema-lint.yml"
   workflow_dispatch:
 
@@ -76,15 +78,30 @@ jobs:
 
       - name: Validate against NIST OSCAL (oscal-cli)
         run: |
-          mapfile -d '' files < <(
-            find profiles -name 'profile.json' -print0
-            find exports/sdt -name '*-profile.json' -print0
-          )
-          if [[ ${#files[@]} -eq 0 ]]; then
-            echo "No profile JSON to validate"
+          # Authoring profiles use trestle:// imports (not resolvable by oscal-cli).
+          # Rewrite those hrefs to file:// catalog paths in a temp copy, then validate
+          # with full constraints. SdT exports already use #uuid + back-matter.
+          mkdir -p "$RUNNER_TEMP/oscal-lint-authoring"
+          mapfile -d '' authoring < <(find profiles -name 'profile.json' -print0)
+          if [[ ${#authoring[@]} -eq 0 ]]; then
+            echo "No profiles/*/profile.json"
             exit 1
           fi
-          for f in "${files[@]}"; do
+          for f in "${authoring[@]}"; do
+            name="$(basename "$(dirname "$f")")"
+            out="$RUNNER_TEMP/oscal-lint-authoring/${name}-profile.json"
+            python3 scripts/rewrite_trestle_hrefs_for_oscal_cli.py "$f" "$out"
+            echo "::group::oscal-cli validate $f (via $out)"
+            oscal-cli validate "$out"
+            echo "::endgroup::"
+          done
+
+          mapfile -d '' exports < <(find exports/sdt -name '*-profile.json' -print0)
+          if [[ ${#exports[@]} -eq 0 ]]; then
+            echo "No SdT profile JSON under exports/sdt/"
+            exit 1
+          fi
+          for f in "${exports[@]}"; do
             echo "::group::oscal-cli validate $f"
             oscal-cli validate "$f"
             echo "::endgroup::"
