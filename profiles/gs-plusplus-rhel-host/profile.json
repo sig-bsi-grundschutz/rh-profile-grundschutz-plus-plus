@@ -3,7 +3,7 @@
     "uuid": "1b010329-d203-53dc-a668-977177d6d157",
     "metadata": {
       "title": "Grundschutz++ für Red Hat Enterprise Linux Host",
-      "last-modified": "2026-12-23T14:32:27Z",
+      "last-modified": "2026-12-23T15:07:59Z",
       "version": "0.2.0",
       "oscal-version": "1.2.3",
       "document-ids": [
@@ -51,9 +51,9 @@
       ],
       "links": [
         {
-          "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/c770407b9fe32bc3115ee390ab764b8a1a73a85a/control_layer/Grundschutz++/Grundschutz++-resolved_catalog.json",
+          "href": "https://raw.githubusercontent.com/BSI-Bund/Stand-der-Technik-Bibliothek/6d4a2b8b9cd9764ae8d7ddb94986758ed3cfaca5/control_layer/Grundschutz++/Grundschutz++-resolved_catalog.json",
           "rel": "reference",
-          "text": "BSI Control Layer — resolved Anwenderkatalog Grundschutz++ (Stand 2026-12-04, commit c770407b9fe3; local catalog SHA-256 916daf7063c4d63a110bc9b17e7579794cc054818f7d0cfd59f6be051597f7c7)"
+          "text": "BSI Control Layer — resolved Anwenderkatalog Grundschutz++ (commit 6d4a2b8b9cd9; UUID-id form; local catalog SHA-256 90eded606bdad319d5a24f85fe75b7ab8bf1be6582e742358207c65687eba0c7)"
         }
       ],
       "roles": [
