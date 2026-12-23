@@ -27,7 +27,6 @@ x-trestle-set-params:
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
   konf.4.2.1-prm1:
-    alt-identifier: 976b5d1b-6f09-4e56-83d7-cf18157d716d
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>

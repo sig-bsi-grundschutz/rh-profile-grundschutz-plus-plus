@@ -1,0 +1,1 @@
+../../../gs-plusplus-rhel-host/KONF.7/KONF.7.12.md

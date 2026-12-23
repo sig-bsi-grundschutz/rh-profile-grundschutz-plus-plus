@@ -1,7 +1,4 @@
 ---
-x-trestle-global:
-  profile:
-    title: Grundschutz++ für Red Hat Enterprise Linux Host
 x-trestle-set-params:
     # This section contains the parameters that are part of this control.
   # Each parameter has properties. Only the profile-values and display-name properties are editable.
@@ -33,6 +30,9 @@ x-trestle-set-params:
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
+x-trestle-global:
+  profile:
+    title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
 # DET.3.5 - \[Protokollierung\] Filterung nicht benötigter Inhalte
