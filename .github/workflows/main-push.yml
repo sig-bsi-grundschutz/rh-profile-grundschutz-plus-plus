@@ -24,6 +24,11 @@ jobs:
       run: source scripts/automation/release.sh
     - name: Push the changes
       run: bash scripts/automation/push.sh
+    - name: Publish BSI SdT export to GitHub Release
+      if: env.VERSION_TAG != ''
+      env:
+        GH_TOKEN: ${{ secrets.GIT_TOKEN }}
+      run: bash scripts/automation/publish_sdt_release.sh
   downstream-repo-update:
     name: Update downstream repositories
     runs-on: ubuntu-latest
