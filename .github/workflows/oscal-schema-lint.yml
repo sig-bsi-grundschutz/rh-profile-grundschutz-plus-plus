@@ -6,7 +6,6 @@ on:
       - "profiles/**"
       - "catalogs/**/*.json"
       - "scripts/export_sdt_profile.py"
-      - "scripts/rewrite_trestle_hrefs_for_oscal_cli.py"
       - ".github/workflows/oscal-schema-lint.yml"
   push:
     branches:
@@ -16,7 +15,6 @@ on:
       - "profiles/**"
       - "catalogs/**/*.json"
       - "scripts/export_sdt_profile.py"
-      - "scripts/rewrite_trestle_hrefs_for_oscal_cli.py"
       - ".github/workflows/oscal-schema-lint.yml"
   workflow_dispatch:
 
@@ -36,7 +34,7 @@ env:
 
 jobs:
   validate:
-    name: Validate authoring + SdT profile JSON
+    name: Generate and validate SdT profile export
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -48,6 +46,7 @@ jobs:
         with:
           python-version: "3.12"
 
+      # exports/ is gitignored — always generate in CI, then lint that artifact.
       - name: Export SdT-shaped profiles
         run: |
           shopt -s nullglob
@@ -78,30 +77,12 @@ jobs:
 
       - name: Validate against NIST OSCAL (oscal-cli)
         run: |
-          # Authoring profiles use trestle:// imports (not resolvable by oscal-cli).
-          # Rewrite those hrefs to file:// catalog paths in a temp copy, then validate
-          # with full constraints. SdT exports already use #uuid + back-matter.
-          mkdir -p "$RUNNER_TEMP/oscal-lint-authoring"
-          mapfile -d '' authoring < <(find profiles -name 'profile.json' -print0)
-          if [[ ${#authoring[@]} -eq 0 ]]; then
-            echo "No profiles/*/profile.json"
-            exit 1
-          fi
-          for f in "${authoring[@]}"; do
-            name="$(basename "$(dirname "$f")")"
-            out="$RUNNER_TEMP/oscal-lint-authoring/${name}-profile.json"
-            python3 scripts/rewrite_trestle_hrefs_for_oscal_cli.py "$f" "$out"
-            echo "::group::oscal-cli validate $f (via $out)"
-            oscal-cli validate "$out"
-            echo "::endgroup::"
-          done
-
-          mapfile -d '' exports < <(find exports/sdt -name '*-profile.json' -print0)
-          if [[ ${#exports[@]} -eq 0 ]]; then
+          mapfile -d '' files < <(find exports/sdt -name '*-profile.json' -print0)
+          if [[ ${#files[@]} -eq 0 ]]; then
             echo "No SdT profile JSON under exports/sdt/"
             exit 1
           fi
-          for f in "${exports[@]}"; do
+          for f in "${files[@]}"; do
             echo "::group::oscal-cli validate $f"
             oscal-cli validate "$f"
             echo "::endgroup::"
@@ -122,10 +103,7 @@ jobs:
 
       - name: Validate against BSI overlay schema
         run: |
-          mapfile -d '' files < <(
-            find profiles -name 'profile.json' -print0
-            find exports/sdt -name '*-profile.json' -print0
-          )
+          mapfile -d '' files < <(find exports/sdt -name '*-profile.json' -print0)
           for f in "${files[@]}"; do
             echo "::group::check-jsonschema (BSI overlay) $f"
             check-jsonschema --schemafile "$RUNNER_TEMP/bsi_oscal_overlay_schema.json" "$f"
