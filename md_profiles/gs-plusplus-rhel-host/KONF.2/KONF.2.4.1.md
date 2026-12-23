@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.2.4.1 - \[Konfiguration von Systemen\] Nicht benötigte Zertifikate
+# _4a22520b-123c-422a-a871-0bc5b20b9ec3 - \[Konfiguration von Systemen\] Nicht benötigte Zertifikate
 
 ## Control Statement
 

@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.7.8 - \[Schlüsselmanagement\] Etablierte Algorithmen bei der Schlüsselnutzung
+# _efea2ba5-e5b5-4344-9341-b87340dab114 - \[Schlüsselmanagement\] Etablierte Algorithmen bei der Schlüsselnutzung
 
 ## Control Statement
 

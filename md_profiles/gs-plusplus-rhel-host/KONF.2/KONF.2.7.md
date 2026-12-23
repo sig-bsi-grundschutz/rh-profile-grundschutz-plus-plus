@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.2.7 - \[Konfiguration von Systemen\] Souveräne Werkzeuge
+# _9b18fd2e-8300-49d5-b244-88df6674c5c6 - \[Konfiguration von Systemen\] Souveräne Werkzeuge
 
 ## Control Statement
 

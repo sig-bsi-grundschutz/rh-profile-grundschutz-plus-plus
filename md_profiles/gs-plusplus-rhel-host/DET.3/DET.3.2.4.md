@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.3.2.4 - \[Protokollierung\] Systemfehler
+# _f04839ae-7df6-4518-a726-994a329e910a - \[Protokollierung\] Systemfehler
 
 ## Control Statement
 

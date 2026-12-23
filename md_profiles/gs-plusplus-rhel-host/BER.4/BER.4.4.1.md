@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  ber.4.4.1-prm1:
+  _986d080d-a359-4a93-b0b2-70a6262270e1:
+    alt-identifier: 986d080d-a359-4a93-b0b2-70a6262270e1
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.4.4.1 - \[Berechtigungsmanagement\] Überprüfung tatsächlicher Berechtigungen
+# _4e815b01-7a59-4e8c-bbcc-e4998f342e68 - \[Berechtigungsmanagement\] Überprüfung tatsächlicher Berechtigungen
 
 ## Control Statement
 
-Berechtigung SOLLTE dokumentierte und tatsächlich vergebene Berechtigungen {{ insert: param, ber.4.4.1-prm1 }} auf Übereinstimmung überprüfen.
+Berechtigung SOLLTE dokumentierte und tatsächlich vergebene Berechtigungen {{ insert: param, _986d080d-a359-4a93-b0b2-70a6262270e1 }} auf Übereinstimmung überprüfen.
 
 ## Control guidance
 

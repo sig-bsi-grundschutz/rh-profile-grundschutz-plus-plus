@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.3.1.1 - \[Protokollierung\] Was, Wann, Wo
+# _c4cb825e-c401-44a5-8ecf-de12b33e6a16 - \[Protokollierung\] Was, Wann, Wo
 
 ## Control Statement
 

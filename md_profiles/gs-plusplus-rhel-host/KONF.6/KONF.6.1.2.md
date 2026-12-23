@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  konf.6.1.2-prm1:
+  _e599991e-6f9f-409d-a770-b12a6e078fd9:
+    alt-identifier: e599991e-6f9f-409d-a770-b12a6e078fd9
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.6.1.2 - \[Rollen und Berechtigungen\] Isolierung von Anwendungen
+# _d380c6d8-1ab0-4e4b-bcca-2e620b40d934 - \[Rollen und Berechtigungen\] Isolierung von Anwendungen
 
 ## Control Statement
 
-Konfiguration für IT-Systeme KANN die Isolierung von {{ insert: param, konf.6.1.2-prm1 }} aktivieren.
+Konfiguration für IT-Systeme KANN die Isolierung von {{ insert: param, _e599991e-6f9f-409d-a770-b12a6e078fd9 }} aktivieren.
 
 ## Control guidance
 

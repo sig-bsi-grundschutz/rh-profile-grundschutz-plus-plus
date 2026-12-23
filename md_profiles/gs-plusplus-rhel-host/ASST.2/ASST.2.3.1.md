@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  asst.2.3.1-prm1:
+  _6bb52d8b-3e2d-4bdc-a917-d47db6bbfaab:
+    alt-identifier: 6bb52d8b-3e2d-4bdc-a917-d47db6bbfaab
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# ASST.2.3.1 - \[Inventarisierung\] Autorisierung von Anwendungen
+# _3d12c2e5-94bd-48d2-bf9c-a5797e4f0378 - \[Inventarisierung\] Autorisierung von Anwendungen
 
 ## Control Statement
 
-Informationen und Assets für IT-Systeme SOLLTE die Nutzung von Anwendungen auf diesen durch {{ insert: param, asst.2.3.1-prm1 }} autorisieren.
+Informationen und Assets für IT-Systeme SOLLTE die Nutzung von Anwendungen auf diesen durch {{ insert: param, _6bb52d8b-3e2d-4bdc-a917-d47db6bbfaab }} autorisieren.
 
 ## Control guidance
 

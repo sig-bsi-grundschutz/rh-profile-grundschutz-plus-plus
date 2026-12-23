@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.2.8 - \[Konfiguration von Systemen\] Alternative Administrationszugänge
+# _076ffb7b-6f9e-4f71-8752-cfaa290ee306 - \[Konfiguration von Systemen\] Alternative Administrationszugänge
 
 ## Control Statement
 

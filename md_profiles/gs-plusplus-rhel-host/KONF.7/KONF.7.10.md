@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.7.10 - \[Schutz vor Schadcode\] Einschränkung der Ausführung
+# _02df7412-74de-45a2-abfd-aa8cf94ff93d - \[Schutz vor Schadcode\] Einschränkung der Ausführung
 
 ## Control Statement
 

@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.2.6 - \[Identitätsmanagement\] Löschen nach Fristablauf
+# _f7541c92-ff46-4d17-9232-2998a41c6613 - \[Identitätsmanagement\] Löschen nach Fristablauf
 
 ## Control Statement
 

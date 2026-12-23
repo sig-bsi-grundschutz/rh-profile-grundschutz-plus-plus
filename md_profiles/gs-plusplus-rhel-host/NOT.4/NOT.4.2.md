@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  not.4.2-prm1:
+  _90afc0c1-a000-4a39-9991-c8c44362fc96:
+    alt-identifier: 90afc0c1-a000-4a39-9991-c8c44362fc96
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# NOT.4.2 - \[Datensicherung\] Sicherung des Systems
+# _a77c3a5e-44fc-482c-974a-e4d9dc7cd255 - \[Datensicherung\] Sicherung des Systems
 
 ## Control Statement
 
-Notfallplanung für IT-Systeme SOLLTE deren Datensicherung {{ insert: param, not.4.2-prm1 }} ausführen.
+Notfallplanung für IT-Systeme SOLLTE deren Datensicherung {{ insert: param, _90afc0c1-a000-4a39-9991-c8c44362fc96 }} ausführen.
 
 ## Control guidance
 
