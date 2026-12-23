@@ -6,7 +6,7 @@ catalog builds; props[name=alt-identifier] stay with the requirement.
 
 Commands:
   export  Build selected-controls.json from current profile with-ids + catalog
-  apply   Write profile with-ids from selected-controls.json (refresh advisory id/title)
+  apply   Write profile with-ids from selected-controls.json (refresh advisory id/label/title)
   check   Exit 1 if profile with-ids != resolve(selected-controls) against catalog
 
 Usage:
@@ -48,8 +48,15 @@ def write_json(path: Path, data: Any) -> None:
     )
 
 
+def _prop(obj: dict, name: str) -> str | None:
+    for prop in obj.get("props") or []:
+        if prop.get("name") == name and prop.get("value"):
+            return prop.get("value")
+    return None
+
+
 def index_catalog(catalog_path: Path) -> tuple[dict[str, dict], dict[str, dict]]:
-    """Return (by_id, by_alt) maps: {key: {id, title, alt}}."""
+    """Return (by_id, by_alt) maps: {key: {id, label, title, alt}}."""
     raw = load_json(catalog_path)
     cat = raw.get("catalog", raw)
     by_id: dict[str, dict] = {}
@@ -59,13 +66,13 @@ def index_catalog(catalog_path: Path) -> tuple[dict[str, dict], dict[str, dict]]
         cid = ctrl.get("id")
         if not cid:
             return
-        alts = [
-            p.get("value")
-            for p in (ctrl.get("props") or [])
-            if p.get("name") == "alt-identifier" and p.get("value")
-        ]
-        alt = alts[0] if alts else None
-        row = {"id": cid, "title": ctrl.get("title") or "", "alt": alt}
+        alt = _prop(ctrl, "alt-identifier")
+        row = {
+            "id": cid,
+            "label": _prop(ctrl, "label") or "",
+            "title": ctrl.get("title") or "",
+            "alt": alt,
+        }
         by_id[cid] = row
         if alt:
             if alt in by_alt and by_alt[alt]["id"] != cid:
@@ -86,6 +93,21 @@ def index_catalog(catalog_path: Path) -> tuple[dict[str, dict], dict[str, dict]]
     walk(cat.get("groups"))
     return by_id, by_alt
 
+
+def _control_entry(row: dict, alt: str) -> dict:
+    return {
+        "alt-identifier": alt,
+        "id": row["id"],
+        "label": row.get("label") or "",
+        "title": row["title"],
+    }
+
+
+def _sort_selected(controls: list[dict]) -> None:
+    """Prefer human label order; fall back to OSCAL id."""
+    controls.sort(
+        key=lambda c: sort_control_id(c.get("label") or c.get("id") or "")
+    )
 
 def profile_paths(name: str) -> tuple[Path, Path, Path]:
     profile_dir = REPO_ROOT / "profiles" / name
@@ -141,24 +163,18 @@ def cmd_export(name: str) -> int:
                 f"(orphan/duplicate — refuse export)"
             )
             continue
-        controls.append(
-            {
-                "alt-identifier": row["alt"],
-                "id": row["id"],
-                "title": row["title"],
-            }
-        )
+        controls.append(_control_entry(row, row["alt"]))
     if errors:
         print("export failed:", file=sys.stderr)
         for e in errors:
             print(f"  {e}", file=sys.stderr)
         return 1
-    controls.sort(key=lambda c: sort_control_id(c["id"]))
+    _sort_selected(controls)
     payload = {
         "description": (
             "Source of truth for profile control selection. "
-            "alt-identifier is stable across catalog renames; id/title are "
-            "advisory and refreshed by apply against the pinned catalog."
+            "alt-identifier is stable across catalog renames; id/label/title "
+            "are advisory and refreshed by apply against the pinned catalog."
         ),
         "catalog_path": DEFAULT_CATALOG,
         "profile_path": f"profiles/{name}/profile.json",
@@ -193,14 +209,8 @@ def resolve_selected(selected_path: Path) -> tuple[list[dict], list[str]]:
         if not row:
             errors.append(f"alt-identifier not in catalog: {alt}")
             continue
-        resolved.append(
-            {
-                "alt-identifier": alt,
-                "id": row["id"],
-                "title": row["title"],
-            }
-        )
-    resolved.sort(key=lambda c: sort_control_id(c["id"]))
+        resolved.append(_control_entry(row, alt))
+    _sort_selected(resolved)
     return resolved, errors
 
 
@@ -218,6 +228,11 @@ def cmd_apply(name: str) -> int:
     set_with_ids(profile_path, ids)
     # refresh advisory fields in selected-controls
     selected = load_json(selected_path)
+    selected["description"] = (
+        "Source of truth for profile control selection. "
+        "alt-identifier is stable across catalog renames; id/label/title "
+        "are advisory and refreshed by apply against the pinned catalog."
+    )
     selected["controls"] = resolved
     write_json(selected_path, selected)
     print(
@@ -261,7 +276,7 @@ def cmd_check(name: str) -> int:
             file=sys.stderr,
         )
         return 1
-    # also warn if advisory id/title stale (non-fatal? make fatal for consistency)
+    # advisory id/label/title must match catalog (fatal)
     selected = load_json(selected_path)
     stale = []
     by_alt = {c["alt-identifier"]: c for c in resolved}
@@ -270,15 +285,19 @@ def cmd_check(name: str) -> int:
         got = by_alt.get(alt)
         if not got:
             continue
-        if entry.get("id") != got["id"] or entry.get("title") != got["title"]:
+        if (
+            entry.get("id") != got["id"]
+            or entry.get("label") != got["label"]
+            or entry.get("title") != got["title"]
+        ):
             stale.append(
-                f"{alt}: selected id/title "
-                f"'{entry.get('id')}'/'{entry.get('title')}' "
-                f"!= catalog '{got['id']}'/'{got['title']}'"
+                f"{alt}: selected id/label/title "
+                f"'{entry.get('id')}'/'{entry.get('label')}'/'{entry.get('title')}' "
+                f"!= catalog '{got['id']}'/'{got['label']}'/'{got['title']}'"
             )
     if stale:
         print(
-            f"FAIL {name}: selected-controls advisory id/title stale "
+            f"FAIL {name}: selected-controls advisory id/label/title stale "
             f"(run apply):",
             file=sys.stderr,
         )
