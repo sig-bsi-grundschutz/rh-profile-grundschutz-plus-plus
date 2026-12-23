@@ -34,7 +34,7 @@ env:
 
 jobs:
   validate:
-    name: Validate SdT profile JSON
+    name: Validate authoring + SdT profile JSON
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -76,9 +76,12 @@ jobs:
 
       - name: Validate against NIST OSCAL (oscal-cli)
         run: |
-          mapfile -d '' files < <(find exports/sdt -name '*-profile.json' -print0)
+          mapfile -d '' files < <(
+            find profiles -name 'profile.json' -print0
+            find exports/sdt -name '*-profile.json' -print0
+          )
           if [[ ${#files[@]} -eq 0 ]]; then
-            echo "No SdT profile JSON under exports/sdt/"
+            echo "No profile JSON to validate"
             exit 1
           fi
           for f in "${files[@]}"; do
@@ -102,7 +105,10 @@ jobs:
 
       - name: Validate against BSI overlay schema
         run: |
-          mapfile -d '' files < <(find exports/sdt -name '*-profile.json' -print0)
+          mapfile -d '' files < <(
+            find profiles -name 'profile.json' -print0
+            find exports/sdt -name '*-profile.json' -print0
+          )
           for f in "${files[@]}"; do
             echo "::group::check-jsonschema (BSI overlay) $f"
             check-jsonschema --schemafile "$RUNNER_TEMP/bsi_oscal_overlay_schema.json" "$f"
