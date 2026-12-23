@@ -36,7 +36,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.2.5 - \[Konfiguration von Systemen\] Überprüfung der Konfiguration
+# KONF.2.5 - \[Konfiguration von Systemen\] Überprüfung der Systemkonfiguration
 
 ## Control Statement
 

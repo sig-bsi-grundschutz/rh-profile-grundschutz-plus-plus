@@ -26,8 +26,11 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  det.3.4-prm1:
-    alt-identifier: 5ccd6109-43bb-46c7-9370-896e0cbfeb8a
+  det.3.6-prm1:
+    profile-values:
+      - <REPLACE_ME>
+    profile-param-value-origin: <REPLACE_ME>
+  det.3.6-prm2:
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -36,11 +39,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.3.4 - \[Protokollierung\] Speicherkapazität
+# DET.3.6 - \[Protokollierung\] Speicherkapazität
 
 ## Control Statement
 
-Detektion SOLLTE den für die Protokollierung zur Verfügung stehenden Speicherplatz {{ insert: param, det.3.4-prm1 }} überprüfen.
+Detektion SOLLTE den für die Protokollierung zur Verfügung stehenden Speicherplatz {{ insert: param, det.3.6-prm1 }} überprüfen.
 
 ## Control guidance
 
