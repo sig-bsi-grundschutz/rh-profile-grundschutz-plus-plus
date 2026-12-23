@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.2.4 - \[Identitätsmanagement\] Protokollierung von Stammdatenänderungen
+# _7bba1e58-63d0-4588-81dc-f87c512e7e82 - \[Identitätsmanagement\] Protokollierung von Stammdatenänderungen
 
 ## Control Statement
 

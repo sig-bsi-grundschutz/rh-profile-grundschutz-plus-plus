@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  ber.3.12-prm1:
+  _721012f5-5db9-49af-aade-f8eb48d92834:
+    alt-identifier: 721012f5-5db9-49af-aade-f8eb48d92834
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.3.12 - \[Zugangskonten\] Systemsperre bei Inaktivität
+# _de11e8f3-d1fa-4b11-a6b0-e0d327b42849 - \[Zugangskonten\] Systemsperre bei Inaktivität
 
 ## Control Statement
 
-Berechtigung für IT-Systeme SOLLTE eine Sperre bei Inaktivität nach {{ insert: param, ber.3.12-prm1 }} aktivieren.
+Berechtigung für IT-Systeme SOLLTE eine Sperre bei Inaktivität nach {{ insert: param, _721012f5-5db9-49af-aade-f8eb48d92834 }} aktivieren.
 
 ## Control guidance
 

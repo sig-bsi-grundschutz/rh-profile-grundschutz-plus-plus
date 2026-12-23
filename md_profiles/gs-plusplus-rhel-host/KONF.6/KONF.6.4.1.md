@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.6.4.1 - \[Rollen und Berechtigungen\] Rollenbasierte Privilegierung
+# _b20ab43c-96f3-4bc4-8a4c-1dca837bb41f - \[Rollen und Berechtigungen\] Rollenbasierte Privilegierung
 
 ## Control Statement
 

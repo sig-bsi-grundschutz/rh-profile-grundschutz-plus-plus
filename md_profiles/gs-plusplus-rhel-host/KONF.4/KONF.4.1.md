@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.4.1 - \[Vertrauenswürdige Basisdienste\] Anbindung an Verzeichnisdienst
+# _99b370b9-b48c-4f68-b88c-d44ef31f83e0 - \[Vertrauenswürdige Basisdienste\] Anbindung an Verzeichnisdienst
 
 ## Control Statement
 

@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.3.9 - \[Zugangskonten\] Ereignisgesteuerte Deaktivierung
+# _610f7bda-9051-44a0-bc6e-c8cbbac35af0 - \[Zugangskonten\] Ereignisgesteuerte Deaktivierung
 
 ## Control Statement
 

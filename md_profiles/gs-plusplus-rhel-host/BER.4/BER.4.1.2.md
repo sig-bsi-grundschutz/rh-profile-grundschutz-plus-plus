@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  ber.4.1.2-prm1:
+  _2b6be5f3-17d1-4a0e-b684-5a120e1b6838:
+    alt-identifier: 2b6be5f3-17d1-4a0e-b684-5a120e1b6838
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.4.1.2 - \[Berechtigungsmanagement\] JIT‑/JEA‑Berechtigungen
+# _e549f464-b2fb-42a1-83b9-21bd3bb0f3cf - \[Berechtigungsmanagement\] JIT‑/JEA‑Berechtigungen
 
 ## Control Statement
 
-Berechtigung KANN die Berechtigung zum Zeitpunkt des Zugriffs für {{ insert: param, ber.4.1.2-prm1 }} aktivieren.
+Berechtigung KANN die Berechtigung zum Zeitpunkt des Zugriffs für {{ insert: param, _2b6be5f3-17d1-4a0e-b684-5a120e1b6838 }} aktivieren.
 
 ## Control guidance
 

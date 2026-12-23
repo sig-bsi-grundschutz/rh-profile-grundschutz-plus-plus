@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.7.8 - \[Schutz vor Schadcode\] Dual-Engine-Strategie
+# _a86b7cf5-33c8-40b5-81cd-db942cc27b74 - \[Schutz vor Schadcode\] Dual-Engine-Strategie
 
 ## Control Statement
 

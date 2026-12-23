@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.7.15 - \[Schutz vor Schadcode\] Lokale Firewall
+# _73cfb678-122c-4bca-a8b0-70673e70d285 - \[Schutz vor Schadcode\] Lokale Firewall
 
 ## Control Statement
 

@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  det.3.2.6-prm1:
+  _412d751d-879a-461f-8f6f-8e0a7b9ec746:
+    alt-identifier: 412d751d-879a-461f-8f6f-8e0a7b9ec746
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.3.2.6 - \[Protokollierung\] Systemspezifische Ereignisse
+# _42287f3d-c1ce-4109-bda1-87d1fd892993 - \[Protokollierung\] Systemspezifische Ereignisse
 
 ## Control Statement
 
-Detektion für IT-Systeme KANN {{ insert: param, det.3.2.6-prm1 }} protokollieren.
+Detektion für IT-Systeme KANN {{ insert: param, _412d751d-879a-461f-8f6f-8e0a7b9ec746 }} protokollieren.
 
 ## Control guidance
 

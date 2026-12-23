@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.2.3 - \[Konfiguration von Systemen\] Default-Zugangsdaten in IT-Systemen
+# _14a61781-67a3-41c7-9f73-89d5809ea2b0 - \[Konfiguration von Systemen\] Default-Zugangsdaten in IT-Systemen
 
 ## Control Statement
 
