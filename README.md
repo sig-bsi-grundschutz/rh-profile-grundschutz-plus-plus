@@ -28,6 +28,8 @@ SdT-shaped export (does not change trestle `profile.json`): stable identity in `
 python3 scripts/export_sdt_profile.py --profile gs-plusplus-rhel-host --check
 ```
 
+On each **version bump** on `main`, CI runs that export and attaches `exports/sdt/<profile>-profile-vX.Y.Z.json` to the GitHub Release for tag `vX.Y.Z` (`publish_sdt_release.sh`). No bump → no release asset step.
+
 Selection is curated in `selected-controls.json` / `profile.json`. Markdown is **generate-only** (same idea as the catalog tip repo) — CI never assembles `md_profiles` back into JSON.
 
 Develop CI auto-`apply`s when `catalogs/**/catalog.json` or `selected-controls.json` change, then regenerates markdown and runs `check_profile_alts.sh`.
@@ -56,6 +58,7 @@ flowchart TB
     m_regen["regenerate_profiles.sh<br/>if md_profiles empty"]
     m_stamp["stamp_profile_version.py"]
     m_push["push.sh<br/>+ move v* tag when VERSION_TAG set"]
+    m_sdt["publish_sdt_release.sh<br/>SdT export → GitHub Release asset"]
     m_chk["check_profile.sh"]
     m_down["update_downstream.sh<br/>PR → component-definition develop"]
     m_merge["direct-merge-action<br/>main → develop"]
@@ -64,6 +67,7 @@ flowchart TB
     m_rel --> m_regen
     m_rel --> m_stamp
     m_rel --> m_push
+    m_push -->|"VERSION_TAG set"| m_sdt
     m_push --> m_chk
     m_chk -->|"profile present"| m_down
     m_push --> m_merge
@@ -80,6 +84,7 @@ flowchart TB
 | `stamp_profile_version.py` | — | when version bumps |
 | `assemble_profiles.sh` | never (manual only) | never (manual only) |
 | `push.sh` | Autoupdate commit | Autoupdate + optional tag move |
+| `publish_sdt_release.sh` | — | when version bumps (create/upload GH Release + SdT JSON) |
 | `check_profile.sh` / `update_downstream.sh` | — | after release |
 
 -----
