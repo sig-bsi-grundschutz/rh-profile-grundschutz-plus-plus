@@ -36,15 +36,15 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.5.10.2 - \[Management von Schwachstellen\] Automatisierte Überwachung von Systemupdates
+# DET.5.10.2 - \[Management von Schwachstellen\] Integritätsprüfung von Patches
 
 ## Control Statement
 
-Detektion für IT-Systeme SOLLTE den Patchstatus durch {{ insert: param, det.5.10.2-prm1 }} überwachen.
+Detektion SOLLTE Patches vor der Installation auf Integrität testen.
 
 ## Control guidance
 
-Der Patchsstatus des Informationsverbundes kann dabei durch Kennzahlen bestimmt werden, z.B. durchschnittliche Zeit bis zum Patch (Mean Time To Patch), Prozentsatz aktuell gepatchter Assets, Anzahl offener/geschlossener Ausnahmen.
+Wenn Patches durch Fehler bei der Übertragung oder sogar bewusst von Angreifern verändert wurden, kann dies nach der Installation zu nicht behebbaren Fehlerzuständen oder zur Verbreitung von Schadcode führen. Kann durch einen Abgleich von Prüfsummen umgesetzt werden, z.B. durch automatisierte Installationsroutinen oder einen manuellen Abgleich mit der Herstellerwebseite.
 
 # Editable Content
 
