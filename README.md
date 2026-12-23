@@ -22,6 +22,12 @@ python3 scripts/resolve_profile_alts.py apply  --profile gs-plusplus-rhel-host  
 python3 scripts/resolve_profile_alts.py check  --all                             # CI / local
 ```
 
+SdT-shaped export (does not change trestle `profile.json`): stable identity in `profiles/<name>/sdt-export.json`, output under `exports/sdt/` (gitignored):
+
+```bash
+python3 scripts/export_sdt_profile.py --profile gs-plusplus-rhel-host --check
+```
+
 Develop CI auto-`apply`s when `catalogs/**/catalog.json` or `selected-controls.json` change, then regenerates markdown and runs `check_profile_alts.sh`.
 
 ```mermaid
