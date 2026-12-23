@@ -6,8 +6,8 @@ Trestle ``profile-generate`` names paths from OSCAL ``id`` (BSI Zielbild:
 
 GitHub does not render symlink targets as file content — it only shows the
 link text. So the **label tree holds the real files** (browse/edit on GitHub),
-and ``md_profiles/.by-id/<profile>/`` keeps the UUID layout as symlinks into
-that tree for ``profile-assemble``.
+and ``md_profiles/.by-id/<profile>/`` keeps the UUID layout as symlinks
+(trestle generate output; CI does not assemble markdown back into JSON).
 
 Flow (after ``profile-generate --force-overwrite`` into ``.by-id``)::
 

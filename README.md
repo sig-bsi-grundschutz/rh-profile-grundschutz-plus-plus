@@ -28,6 +28,8 @@ SdT-shaped export (does not change trestle `profile.json`): stable identity in `
 python3 scripts/export_sdt_profile.py --profile gs-plusplus-rhel-host --check
 ```
 
+Selection is curated in `selected-controls.json` / `profile.json`. Markdown is **generate-only** (same idea as the catalog tip repo) — CI never assembles `md_profiles` back into JSON.
+
 Develop CI auto-`apply`s when `catalogs/**/catalog.json` or `selected-controls.json` change, then regenerates markdown and runs `check_profile_alts.sh`.
 
 ```mermaid
@@ -38,13 +40,11 @@ flowchart TB
     d_upd["check_and_update_all.sh"]
     d_alts["resolve_profile_alts apply"]
     d_regen["regenerate_profiles.sh"]
-    d_asm["assemble_profiles.sh"]
     d_chk["check_profile_alts.sh"]
     d_push["push.sh"]
     d_inst --> d_upd
     d_upd -->|"catalog or selected-controls"| d_alts --> d_regen
     d_upd -->|"profiles/**/profile.json"| d_regen
-    d_upd -->|"md_profiles/**/*.md"| d_asm
     d_upd --> d_chk --> d_push
   end
 
@@ -54,15 +54,15 @@ flowchart TB
     m_rel["release.sh"]
     m_psr["semantic-release version"]
     m_regen["regenerate_profiles.sh<br/>if md_profiles empty"]
-    m_asm["assemble_profiles.sh"]
+    m_stamp["stamp_profile_version.py"]
     m_push["push.sh<br/>+ move v* tag when VERSION_TAG set"]
     m_chk["check_profile.sh"]
     m_down["update_downstream.sh<br/>PR → component-definition develop"]
     m_merge["direct-merge-action<br/>main → develop"]
     m_inst --> m_rel
     m_rel --> m_psr
-    m_rel --> m_regen --> m_asm
-    m_rel --> m_asm
+    m_rel --> m_regen
+    m_rel --> m_stamp
     m_rel --> m_push
     m_push --> m_chk
     m_chk -->|"profile present"| m_down
@@ -77,7 +77,8 @@ flowchart TB
 | `resolve_profile_alts.py` / `check_profile_alts.sh` | apply on catalog/selection change; check always | — |
 | `release.sh` | — | entry |
 | `regenerate_profiles.sh` | if JSON changed | if `md_profiles` empty |
-| `assemble_profiles.sh` | if Markdown changed | always when content present |
+| `stamp_profile_version.py` | — | when version bumps |
+| `assemble_profiles.sh` | never (manual only) | never (manual only) |
 | `push.sh` | Autoupdate commit | Autoupdate + optional tag move |
 | `check_profile.sh` / `update_downstream.sh` | — | after release |
 
@@ -85,7 +86,7 @@ flowchart TB
 
 ##### view profile markdown
 
-Navigate to `md_profiles/<profile>/`, then descend by human **label** (e.g. `KONF.5/KONF.5.1.md`). Those are the real Markdown files (GitHub shows content). `md_profiles/.by-id/<profile>/` mirrors the same controls under OSCAL `id` as symlinks for trestle generate/assemble. Do not point `profile-assemble` at the label tree.
+Navigate to `md_profiles/<profile>/`, then descend by human **label** (e.g. `KONF.5/KONF.5.1.md`). Those are the real Markdown files (GitHub shows content). `md_profiles/.by-id/<profile>/` mirrors the same controls under OSCAL `id` as symlinks from trestle generate. Do not hand-edit for selection — change `selected-controls.json` / apply instead. CI never assembles markdown back into `profile.json`.
 
 <details>
 <summary>visual</summary>

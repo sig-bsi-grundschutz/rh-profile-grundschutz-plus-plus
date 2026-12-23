@@ -3,8 +3,10 @@ set -eo pipefail
 
 source config.env
 
-# Assemble from OSCAL-id tree only (.by-id symlinks into label files). Assembling
-# md_profiles/${PROFILE} would treat label directory names as control ids.
+# Manual/emergency only. CI never assembles: selection is curated in
+# selected-controls.json / profile.json; markdown is generate-only.
+# If you must assemble, use the OSCAL-id tree (.by-id). Assembling the label
+# tree would treat label directory names as control ids.
 BY_ID="md_profiles/.by-id/${PROFILE}"
 
 version_tag=$1
