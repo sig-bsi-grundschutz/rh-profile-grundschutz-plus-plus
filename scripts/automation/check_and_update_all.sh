@@ -45,7 +45,7 @@ done
 
 echo "md_changed=$md_changed json_changed=$json_changed catalog_changed=$catalog_changed alts_changed=$alts_changed"
 
-# After catalog pin or selection change: refresh human with-ids from stable alts.
+# After catalog pin or selection change: refresh with-ids from stable alts.
 if [[ $catalog_changed = true || $alts_changed = true ]]; then
   echo "Resolving profile with-ids from selected-controls alt-identifiers..."
   for selected in profiles/*/selected-controls.json; do

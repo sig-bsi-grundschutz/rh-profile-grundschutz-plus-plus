@@ -1,0 +1,1 @@
+../../../gs-plusplus-rhel-host/DET.5/DET.5.10.2.md
