@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  det.3.1-prm1:
+  _63740a90-e185-4640-85d6-b511d49b1add:
+    alt-identifier: 63740a90-e185-4640-85d6-b511d49b1add
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.3.1 - \[Protokollierung\] Protokollierung in Anwendungen
+# _dc58d353-86e1-4070-9f86-b7f0e0f93305 - \[Protokollierung\] Protokollierung in Anwendungen
 
 ## Control Statement
 
-Detektion für Anwendungen SOLLTE Sicherheitsrelevante Ereignisse mindestens für {{ insert: param, det.3.1-prm1 }} protokollieren.
+Detektion für Anwendungen SOLLTE Sicherheitsrelevante Ereignisse mindestens für {{ insert: param, _63740a90-e185-4640-85d6-b511d49b1add }} protokollieren.
 
 ## Control guidance
 

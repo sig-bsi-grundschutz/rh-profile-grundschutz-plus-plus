@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# KONF.2.4.2 - \[Konfiguration von Systemen\] Externe Cloud-Anbindungen
+# _35875b35-0c23-473e-b1d6-1741c315dc88 - \[Konfiguration von Systemen\] Externe Cloud-Anbindungen
 
 ## Control Statement
 

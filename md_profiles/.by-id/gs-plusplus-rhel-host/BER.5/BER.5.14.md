@@ -1,1 +1,0 @@
-../../../gs-plusplus-rhel-host/BER.5/BER.5.14.md

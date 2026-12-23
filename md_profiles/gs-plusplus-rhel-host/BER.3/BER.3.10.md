@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  ber.3.10-prm1:
+  _ac47b367-365b-4a5f-8e37-f7b427b7cc38:
+    alt-identifier: ac47b367-365b-4a5f-8e37-f7b427b7cc38
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.3.10 - \[Zugangskonten\] Anmeldeversuchsgrenze am System
+# _c37f30d1-8fd7-4497-b3f1-07d8f54b717c - \[Zugangskonten\] Anmeldeversuchsgrenze am System
 
 ## Control Statement
 
-Berechtigung für IT-Systeme SOLLTE weitere Anmeldeversuche nach Erreichen von {{ insert: param, ber.3.10-prm1 }} fehlgeschlagenen Versuchen vorübergehend blockieren.
+Berechtigung für IT-Systeme SOLLTE weitere Anmeldeversuche nach Erreichen von {{ insert: param, _ac47b367-365b-4a5f-8e37-f7b427b7cc38 }} fehlgeschlagenen Versuchen vorübergehend blockieren.
 
 ## Control guidance
 

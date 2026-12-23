@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.2.5 - \[Identitätsmanagement\] Deaktivierung bei Weggang
+# _fbc81602-53a3-44a0-a6bf-c83b3ec60964 - \[Identitätsmanagement\] Deaktivierung bei Weggang
 
 ## Control Statement
 

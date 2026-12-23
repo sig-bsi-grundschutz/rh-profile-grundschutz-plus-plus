@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  ber.6.6-prm1:
+  _137ac61d-6488-4194-b7ca-3a1efe35820b:
+    alt-identifier: 137ac61d-6488-4194-b7ca-3a1efe35820b
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.6.6 - \[Passwortgebrauch\] Monitoring von Zugangsdaten
+# _4785649d-561d-4757-9421-4d0db14ee4df - \[Passwortgebrauch\] Monitoring von Zugangsdaten
 
 ## Control Statement
 
-Berechtigung SOLLTE Zugangsdaten auf Kompromittierung durch {{ insert: param, ber.6.6-prm1 }} überwachen.
+Berechtigung SOLLTE Zugangsdaten auf Kompromittierung durch {{ insert: param, _137ac61d-6488-4194-b7ca-3a1efe35820b }} überwachen.
 
 ## Control guidance
 

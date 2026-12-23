@@ -4,7 +4,7 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# DET.3.2.5 - \[Protokollierung\] Störungen der Netzerreichbarkeit
+# _39faab52-c5ca-4971-8f00-6eb34319cb55 - \[Protokollierung\] Störungen der Netzerreichbarkeit
 
 ## Control Statement
 

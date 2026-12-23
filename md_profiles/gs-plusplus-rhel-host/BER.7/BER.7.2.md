@@ -26,7 +26,8 @@ x-trestle-set-params:
   #    param-value-origin: DO NOT REPLACE - this is the original value
   #    profile-param-value-origin: <REPLACE_ME> - replace the new value required HERE
   #
-  ber.7.2-prm1:
+  _3cc7a135-b4a7-4cc3-8d9c-be4f85726beb:
+    alt-identifier: 3cc7a135-b4a7-4cc3-8d9c-be4f85726beb
     profile-values:
       - <REPLACE_ME>
     profile-param-value-origin: <REPLACE_ME>
@@ -35,11 +36,11 @@ x-trestle-global:
     title: Grundschutz++ für Red Hat Enterprise Linux Host
 ---
 
-# BER.7.2 - \[Schlüsselmanagement\] Schlüssellänge
+# _39301f7d-20ca-49c0-97e5-a8b048877e68 - \[Schlüsselmanagement\] Schlüssellänge
 
 ## Control Statement
 
-Berechtigung SOLLTE die Schlüssellängen nach {{ insert: param, ber.7.2-prm1 }} bei der Schlüsselerzeugung zuweisen.
+Berechtigung SOLLTE die Schlüssellängen nach {{ insert: param, _3cc7a135-b4a7-4cc3-8d9c-be4f85726beb }} bei der Schlüsselerzeugung zuweisen.
 
 ## Control guidance
 
