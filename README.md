@@ -91,12 +91,12 @@ flowchart TB
 
 ##### Schema lint
 
-[`.github/workflows/oscal-schema-lint.yml`](.github/workflows/oscal-schema-lint.yml) runs on PRs/pushes that touch profiles, the pinned catalog, or the SdT export script (and on manual dispatch). It builds the SdT-shaped export (`export_sdt_profile.py --check`), then validates **both** `profiles/*/profile.json` and `exports/sdt/*-profile.json` with:
+[`.github/workflows/oscal-schema-lint.yml`](.github/workflows/oscal-schema-lint.yml) runs on PRs/pushes that touch profiles, the pinned catalog, or the SdT export script (and on manual dispatch). Each run **generates** the SdT-shaped export in CI (`export_sdt_profile.py --check`; `exports/` is gitignored), then validates that artifact with:
 
 1. **NIST OSCAL** via [`oscal-cli`](https://github.com/metaschema-framework/oscal-cli) (same approach as [BSI-Bund/Stand-der-Technik-Bibliothek#120](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/pull/120) and the catalog tip repo)
 2. **BSI overlay** via [`check-jsonschema`](https://github.com/python-jsonschema/check-jsonschema) against [`bsi_oscal_overlay_schema.json`](https://github.com/BSI-Bund/Stand-der-Technik-Bibliothek/blob/main/documentation/schemas/bsi_oscal_overlay_schema.json) from upstream `main`
 
-Trestle authoring keeps `trestle://` imports; the export rewrites `#uuid` + back-matter for BSI submission. For NIST lint of authoring JSON, CI rewrites `trestle://` to a local `file://` catalog URI in a temp copy so `oscal-cli` can resolve imports (it cannot follow `trestle://`).
+Authoring `profiles/*/profile.json` is not schema-linted (keeps `trestle://` imports). Breaking changes in selection, metadata, or the exporter fail this job when the generated export no longer validates.
 
 -----
 
